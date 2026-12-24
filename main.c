@@ -4,6 +4,14 @@
 #include "fun.h"
 #include "load.h"
 
+#ifdef _WIN32
+  #define LIB_MATRIX "lib_matrix.dll"
+  #define LIB_ARRAY  "lib_array.dll"
+#else
+  #define LIB_MATRIX "./lib_matrix.so"
+  #define LIB_ARRAY  "./lib_array.so"
+#endif
+
 static void fill_matrix(int m[MAT_ROWS][MAT_COLS])
 {
     int i, j;
@@ -40,10 +48,10 @@ int main(void)
 
         switch (choice) {
         case 1:
-            LoadRun("lib_matrix.dll", "process_matrix", matrix);
+            LoadRun(LIB_MATRIX, "process_matrix", matrix);
             break;
         case 2:
-            LoadRun("lib_array.dll",  "process_array",  array);
+            LoadRun(LIB_ARRAY,  "process_array",  array);
             break;
         case 3:
             return 0;
@@ -51,4 +59,4 @@ int main(void)
             printf("wrong choice\n");
         }
     }
-}
+} 

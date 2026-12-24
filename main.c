@@ -4,13 +4,9 @@
 #include "fun.h"
 #include "load.h"
 
-#ifdef _WIN32
-  #define LIB_MATRIX "lib_matrix.dll"
-  #define LIB_ARRAY  "lib_array.dll"
-#else
-  #define LIB_MATRIX "./lib_matrix.so"
-  #define LIB_ARRAY  "./lib_array.so"
-#endif
+#define LIB_MATRIX "./lib_matrix.so"
+#define LIB_ARRAY  "./lib_array.so"
+
 
 static void fill_matrix(int m[MAT_ROWS][MAT_COLS])
 {
@@ -40,8 +36,8 @@ int main(void)
 
     for (;;) {
         printf("\nChoose library:\n");
-        printf("  1 - matrix (lib_matrix.dll)\n");
-        printf("  2 - array  (lib_array.dll)\n");
+        printf("  1 - matrix (lib_matrix.so)\n");
+        printf("  2 - array  (lib_array.so)\n");
         printf("  3 - quit\n");
         printf("> ");
         if (scanf("%d", &choice) != 1) return 0;

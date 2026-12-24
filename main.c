@@ -3,14 +3,9 @@
 #include <time.h> // для случайных чисел
 #include "fun.h"
 #include "load.h"
+#define LIB_MATRIX "lib_matrix.dll"
+#define LIB_ARRAY  "lib_array.dll"
 
-#ifdef _WIN32
-  #define LIB_MATRIX "lib_matrix.dll"
-  #define LIB_ARRAY  "lib_array.dll"
-#else
-  #define LIB_MATRIX "./lib_matrix.so"
-  #define LIB_ARRAY  "./lib_array.so"
-#endif
 
 static void fill_matrix(int m[MAT_ROWS][MAT_COLS])
 {
